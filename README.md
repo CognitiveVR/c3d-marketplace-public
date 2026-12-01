@@ -2,7 +2,7 @@
 
 Open-source [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugins from [Cognitive3D](https://cognitive3d.com) — the XR/VR/AR analytics platform.
 
-This marketplace provides skills that help Claude work with Cognitive3D APIs and data. Install a plugin and Claude gains deep knowledge of endpoint schemas, query construction, and response parsing — no manual lookup required.
+This marketplace provides skills that help Claude work with Cognitive3D APIs and data. Install a plugin and Claude gains deep knowledge of endpoint schemas, query construction, response parsing, SDK instrumentation and Session Replay embedding — no manual lookup required.
 
 ## Getting Started
 
@@ -24,6 +24,7 @@ Then install the plugin you want:
 |--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **cognitive3d-public-api**           | Expert guide for the Cognitive3D REST API — constructing requests, choosing endpoints, building slicer queries, and parsing responses for XR session analytics |
 | **cognitive3d-sdk-implementation**   | SDK implementation strategy for Unity, Unreal, visionOS, Android XR, WebXR and C++ — guides SDK identification, discovery, data strategy, phased instrumentation, and technical routing |
+| **cognitive3d-embeddable-session-replay** | Embed a Session Replay in your own site or dashboard — token scenario, backend token route, Embed SDK setup, runtime `updateConfig` control, and a reference for every SDK method, event and config field |
 | **cognitive3d-ros2-integration**     | Integrate the Cognitive3D SDK for ROS 2 into a working robot — survey, parameter decisions, params file, launch, `doctor`, first-session verification. Served from the SDK repository at its release tag |
 
 ## Usage
@@ -33,6 +34,7 @@ Once installed, skills activate automatically when you ask Claude about relevant
 ```
 /cognitive3d-public-api
 /cognitive3d-sdk-implementation
+/cognitive3d-embeddable-session-replay
 /integrate-cognitive3d-ros2
 ```
 
@@ -52,6 +54,20 @@ Once installed, skills activate automatically when you ask Claude about relevant
 - Building phased tracking plans (custom events, dynamic objects, exit polls, session properties)
 - Screening plans against what the target SDK can actually do
 - Routing to the correct SDK APIs and dashboard docs
+
+### What the Embeddable Session Replay skill helps with
+
+- Picking the token scenario that fits your product: specific sessions, a participant's own history, a shared device, a whole project for an internal dashboard, or local testing
+- Writing the backend module and `GET /api/session-replay-token` route (Express, Next.js App Router, Fastify or plain Node) that mints a scoped, short-lived embed token, so your Organization Key never reaches a browser
+- Adding the Embed SDK script, the `<c3d-session-replay>` element and `initializeApp` with a key function, plus a React component pattern for SPAs
+- Controlling a live embed with `updateConfig` objects and chains (hide the UI, camera mode, Elevation Clip, heatmaps, play / pause / seek) and reacting to its events
+- Answering what any SDK method, event, config field, Embed Configurator option, replay URL parameter or `postMessage` does, and fixing old embeds that use renamed fields
+
+Install it with:
+
+```
+/plugin install cognitive3d-embeddable-session-replay@c3d-marketplace-public
+```
 
 ### What the ROS 2 integration skill helps with
 
@@ -78,6 +94,8 @@ Claude Code migrates your settings to the new name automatically after the first
 ## Prerequisites
 
 You'll need a Cognitive3D account and an API key. Keys are organization-scoped and issued from the [Cognitive3D Dashboard](https://app.cognitive3d.com). See the plugin's bundled reference docs for authentication details.
+
+To embed Session Replay you also need a backend you can add one route to: it holds the Organization Key and mints a scoped token for each viewer. The [Embed Configurator](https://replay.cognitive3d.com/embed/) helps you find your project, scene and session ids and preview config changes.
 
 ## Directory Structure
 
