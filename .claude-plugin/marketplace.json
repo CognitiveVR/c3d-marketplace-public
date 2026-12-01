@@ -20,6 +20,12 @@
       "category": "development"
     },
     {
+      "name": "cognitive3d-embeddable-session-replay",
+      "description": "Embed a Cognitive3D Session Replay in your own site or dashboard — picks the token scenario, writes the backend route that mints a scoped embed token, wires the Embed SDK on the page, and answers questions about every SDK method, event, config field, URL and postMessage parameter.",
+      "source": "./plugins/cognitive3d-embeddable-session-replay",
+      "category": "development"
+    },
+    {
       "name": "cognitive3d-ros2-integration",
       "description": "Integrate the Cognitive3D SDK for ROS 2 into a robot that already works — survey the live robot, decide each parameter from measurements, write the params file, wire launch, run doctor and verify the first session. Served from the SDK repository at its release tag, so the skill always matches the SDK version.",
       "version": "1.0.0",

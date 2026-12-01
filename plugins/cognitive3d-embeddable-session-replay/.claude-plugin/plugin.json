@@ -1,0 +1,23 @@
+{
+  "name": "cognitive3d-embeddable-session-replay",
+  "description": "Embed a Cognitive3D Session Replay in your own site or dashboard — picks the token scenario, writes the backend route that mints a scoped embed token, wires the Embed SDK on the page, and answers questions about every SDK method, event, config field, URL and postMessage parameter.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Cognitive3D",
+    "email": "dev@cognitive3d.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cognitive3d",
+    "c3d",
+    "session-replay",
+    "embed",
+    "embed-sdk",
+    "web-component",
+    "jwt",
+    "dashboard",
+    "xr",
+    "vr",
+    "analytics"
+  ]
+}
