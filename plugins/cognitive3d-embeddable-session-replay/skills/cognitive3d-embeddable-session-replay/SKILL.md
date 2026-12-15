@@ -522,7 +522,7 @@ If a user's old config uses these, rewrite it and tell them why.
 | `ui` | boolean | `true` | Viewer's own UI (timeline, header, settings) |
 | `autoplay` | boolean | `false` | Play once loaded |
 | `loopSession` | boolean | `true` | Restart at the end |
-| `darkMode` / `darkModeForWidgets` | boolean | `false` | Dark scene background / dark UI |
+| `darkMode` / `darkModeForWidgets` | boolean | `false` | Dark scene background / dark UI. With `false`, the 1.6.11+ viewer paints an opaque white background, so the host page's colour no longer shows through |
 | `sceneVisible` | boolean | `true` | Scene geometry |
 | `gridEnabled` | boolean | — | Floor grid |
 | `legendEnabled` | boolean | `true` | Heatmap legend |
