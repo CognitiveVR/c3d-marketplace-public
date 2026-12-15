@@ -247,15 +247,15 @@ For other stacks (Python, Go, Java, .NET), port the same logic: parse, authorize
 ### Step 3: install the script
 
 ```html
-<!-- Production (newest there: 1.0.0). Dev (newest there: 1.0.1): https://app.c3ddev.com/scripts/session-replay-1.0.1.min.js -->
-<script src="https://app.cognitive3d.com/scripts/session-replay-1.0.0.min.js"></script>
+<!-- Production. Dev: https://app.c3ddev.com/scripts/session-replay-1.0.1.min.js -->
+<script src="https://app.cognitive3d.com/scripts/session-replay-1.0.1.min.js"></script>
 ```
 
 - Defines `window.EmbeddableSessionReplay` and the `<c3d-session-replay>` element. ~25 kB (9 kB gzipped).
 - **The script's host decides the environment.** The SDK opens the viewer on its own host with `app.` swapped for `replay.` (`app.c3ddev.com` → `replay.c3ddev.com`), and that viewer calls only its own API. Load the script from the environment that minted the token; then no `viewerOrigin` is needed. A production script with a dev token fails with `not authorized` (see "Environments").
 - The version is in the file name. Released versions stay served after a bump, each exactly as released, so an existing embed keeps working until its owner chooses to move to the new file; new embeds should use the current one (the configurator's "Example Code: Embed iframe" shows it). A version that was never released doesn't get a 404: the host answers `200` with its HTML fallback page, and the browser refuses to run it ("Refused to execute script … MIME type ('text/html') is not executable"), so `EmbeddableSessionReplay` is never defined. Check the file name for a typo. The host lists every version it serves at `/scripts/versions.json` (`{ "versions": ["1.0.0", "1.0.1"] }`; the last entry is the newest); if that URL also answers HTML, the host predates the list and serves only 1.0.0.
-- **Which version to use:** the newest one the environment's host serves. Production serves only 1.0.0 for now (its `/scripts/versions.json` answers HTML); dev also serves 1.0.1. A 1.0.1 file name on production fails as above, so never put a dev-only version in production code. When a user's page must work on both, use the newest version production serves.
-- `EmbeddableSessionReplay.version` tells which file a page runs. Behaviour that changed between versions is marked "1.0.1+" in this skill: it ships with the 1.0.1 viewer, so it applies on dev now and on production once 1.0.1 is listed there. On 1.0.0, describe the 1.0.0 behaviour.
+- **Which version to use:** the newest one the environment's host serves: 1.0.1 on both production and dev. Check `/scripts/versions.json` before using a newer file name: a version one environment doesn't list fails there as above. When a user's page must work on both, use the newest version both list.
+- `EmbeddableSessionReplay.version` tells which file a page runs. Behaviour that changed between versions is marked "1.0.1+" in this skill: it ships with the 1.0.1 viewer (Session Replay 1.6.11+, on production and dev). For a page still on 1.0.0, describe the 1.0.0 behaviour.
 - Self-hosting: use the configurator's **Download** link, serve the file yourself, and pass the environment's viewer as `viewerOrigin` to `initializeApp` (`"https://replay.cognitive3d.com"`, or `"https://replay.c3ddev.com"` on dev).
 
 ### Step 4: add the element
@@ -338,7 +338,7 @@ The SDK is a global script, not an npm package. Load the script once (in `index.
 ```jsx
 import { useEffect, useRef } from 'react';
 
-const SDK_SRC = 'https://app.cognitive3d.com/scripts/session-replay-1.0.0.min.js';   // dev: https://app.c3ddev.com/scripts/session-replay-1.0.1.min.js
+const SDK_SRC = 'https://app.cognitive3d.com/scripts/session-replay-1.0.1.min.js';   // dev: https://app.c3ddev.com/scripts/session-replay-1.0.1.min.js
 let sdkLoading;
 function loadSdk() {
   if (window.EmbeddableSessionReplay) return Promise.resolve();
